@@ -1,0 +1,22 @@
+{
+  "name": "@rail/infra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AWS CDK app: ingest Lambda on a schedule, API Lambda behind HTTP API, web on S3 + CloudFront.",
+  "scripts": {
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy --require-approval broadening",
+    "bootstrap": "cdk bootstrap",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1149.0",
+    "esbuild": "^0.28.2"
+  }
+}
