@@ -1,0 +1,31 @@
+{
+  "name": "rail-telemetry-demo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*",
+    "infra"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose down",
+    "db:indexes": "npm run ensure-indexes -w @rail/db",
+    "dev:ingest": "npm run dev -w @rail/ingest",
+    "dev:api": "npm run dev -w @rail/api",
+    "dev:web": "npm run dev -w @rail/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:int": "vitest run --config vitest.int.config.ts",
+    "build:web": "npm run build -w @rail/web",
+    "deploy": "npm run build:web && npm run deploy -w @rail/infra"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "mongodb": "^7.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}
