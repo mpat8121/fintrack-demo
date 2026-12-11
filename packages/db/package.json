@@ -1,0 +1,19 @@
+{
+  "name": "@rail/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MongoDB access shared by the ingest and api Lambdas: connection caching, typed collections, index setup.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "ensure-indexes": "tsx --env-file-if-exists=../../.env src/scripts/ensure-indexes.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1187.0",
+    "@rail/shared": "*",
+    "mongodb": "^7.10.0"
+  }
+}

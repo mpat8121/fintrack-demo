@@ -1,0 +1,20 @@
+{
+  "name": "@rail/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled Lambda: polls Digitraffic, stores position snapshots, updates train state and evaluates alerts.",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/local.ts",
+    "once": "tsx --env-file-if-exists=../../.env src/local.ts --once",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rail/db": "*",
+    "@rail/shared": "*",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.164"
+  }
+}

@@ -58,7 +58,12 @@ Then:
 npm run deploy         # builds web, deploys stack, prints SiteUrl + ApiUrl
 ```
 
-If the deploy fails on reserved concurrency (new AWS accounts have a limit of 10 and can't
-reserve any), set `"reserveIngestConcurrency": false` in `infra/cdk.json`.
+Two switches in `infra/cdk.json` exist for new AWS accounts:
+
+- `reserveIngestConcurrency`: new accounts have a Lambda concurrency limit of 10 and can't reserve any.
+  Off, overlapping polls are still safe (watermark-guarded writes, unique open-alert index).
+- `useCloudFront`: new accounts can't create CloudFront until AWS Support verifies them. Off, the API
+  Lambda serves the React build itself and the site lives at the API Gateway URL. Turn it on once
+  verified to get S3 + CloudFront.
 
 Tear down: `cd infra && npx cdk destroy`
